@@ -4,8 +4,8 @@
         "Sources for this file are:",
         "https://github.com/github-linguist/linguist/"
     ],
-    "lastUpdated": "2026-10-19T03:18:05.634Z",
-    "regexGrammarVersion": "v9.7.0",
+    "lastUpdated": "2026-12-07T06:17:12.850Z",
+    "regexGrammarVersion": "v9.8.1",
     "name": "regexp",
     "aliases": [
         "regex"

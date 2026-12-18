@@ -11,7 +11,7 @@ Grammar files for syntax highlight of regex. The grammar files are automatically
 
 ## Usage
 
-To use regex-syntax in [Shiki.js](https://shiki.style/), please download ``./syntaxes/regex.tmLanguage.json`` or install the package and load it as a custom language grammar. Language name is ``regex`` and ``regexp``.
+To use regex-syntax in [Shiki.js](https://shiki.style/), please download `./syntaxes/regex.tmLanguage.json` or install the package and load it as a custom language grammar. Language name is `regex` and `regexp`.
 
 ```bash
 npm install @robot-inventor/regex-syntax

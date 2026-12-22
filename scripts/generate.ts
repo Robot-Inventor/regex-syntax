@@ -1,9 +1,7 @@
-import * as tar from "tar";
 import Parser from "rss-parser";
 import fs from "node:fs";
 import path from "node:path";
 
-const TEMPORARY_DIRECTORY = "temp";
 const OUTPUT_DIRECTORY = "syntaxes";
 const JSON_INDENT = 4;
 
@@ -56,20 +54,15 @@ const fetchRegexGrammar = async (): Promise<{ grammar: RegexGrammar; version: st
 
     const grammar = await fetchBinary(grammarURL);
 
-    if (!fs.existsSync(TEMPORARY_DIRECTORY)) {
-        fs.mkdirSync(TEMPORARY_DIRECTORY);
+    const archive = new Bun.Archive(grammar);
+    const files = await archive.files();
+    const regexGrammarFile = files.get("linguist-grammars/source.js.regexp.json");
+
+    if (!regexGrammarFile) {
+        throw new Error("Failed to get the regex grammar");
     }
 
-    const grammarPath = path.join(TEMPORARY_DIRECTORY, "linguist-grammars.tar.gz");
-    fs.writeFileSync(grammarPath, Buffer.from(grammar));
-
-    await tar.x({
-        cwd: TEMPORARY_DIRECTORY,
-        file: grammarPath
-    });
-
-    const regexGrammarPath = path.join(TEMPORARY_DIRECTORY, "linguist-grammars", "source.js.regexp.json");
-    const regexGrammar = fs.readFileSync(regexGrammarPath, "utf-8");
+    const regexGrammar = await regexGrammarFile.text();
 
     return {
         grammar: JSON.parse(regexGrammar) as RegexGrammar,

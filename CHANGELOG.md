@@ -1,5 +1,11 @@
 # @robot-inventor/regex-syntax
 
+## 4.5.1
+
+### Patch Changes
+
+- [#407](https://github.com/Robot-Inventor/regex-syntax/pull/407) [`1fdac0f`](https://github.com/Robot-Inventor/regex-syntax/commit/1fdac0fcdfaea3e160796843c1879deb318d288a) Thanks [@github-actions](https://github.com/apps/github-actions)! - fix: auto-update grammar file (2026-12-28)
+
 ## 4.5.0
 
 ### Minor Changes
